@@ -6,6 +6,7 @@ public abstract class Producto {
     private String marca;
     private Integer precioBase;
     private String estado;
+    private String rutCliente;
 
     public Producto(String codigo, String nombre, String marca, Integer precioBase) {
         this.codigo = codigo;
@@ -51,8 +52,14 @@ public abstract class Producto {
         this.estado = estado;
     }
 
+    public String getRutCliente() {
+        return rutCliente;
+    }
+
+    public void setRutCliente(String rutCliente) {
+        this.rutCliente = rutCliente;
+    }
+
     public abstract Integer calcularPrecioFinal();
-
-
 
 }
