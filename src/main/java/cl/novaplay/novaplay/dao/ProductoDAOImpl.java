@@ -79,12 +79,28 @@ public class ProductoDAOImpl implements ProductoDAO{
 
     @Override
     public void actualizarEstado(String codigo, String estado) throws PersistenciaException {
+        String sql = "UPDATE producto SET estado = ? WHERE codigo = ?";
+        try(Connection con = ConexionBD.getConexion();
+        PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, estado);
+            ps.setString(2, codigo);
+            ps.executeUpdate();
+        } catch (SQLException e){
+            throw new PersistenciaException("No fue posible actualizar el estado del producto: " + codigo,e);
+        }
 
     }
 
     @Override
     public void eliminar(String codigo) throws PersistenciaException {
-
+        String sql = "DELETE FROM producto WHERE codigo = ?";
+        try (Connection con = ConexionBD.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No fue posible eliminar el producto: " + codigo, e);
+        }
     }
 
     private void agregarParametro(PreparedStatement ps, Producto p) throws SQLException {
