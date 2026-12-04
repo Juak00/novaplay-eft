@@ -3,7 +3,10 @@ package cl.novaplay.novaplay.repository;
 import cl.novaplay.novaplay.dao.PersistenciaException;
 import cl.novaplay.novaplay.dao.ProductoDAO;
 import cl.novaplay.novaplay.dao.ProductoDAOImpl;
+import cl.novaplay.novaplay.model.Accesorio;
+import cl.novaplay.novaplay.model.Consola;
 import cl.novaplay.novaplay.model.Producto;
+import cl.novaplay.novaplay.model.Videojuego;
 
 import java.util.List;
 
@@ -20,7 +23,23 @@ public class ProductoRepository {
         if(p.getPrecioBase() == null || p.getPrecioBase() < 1000 || p.getPrecioBase() > 1500000){
             throw new IllegalArgumentException("El precio base debe estar entre 1.000 y 1.500.000.");
         }
+        if (p.getCodigo() == null || p.getCodigo().isBlank()) {
+            throw new IllegalArgumentException("El código es obligatorio.");
+        }
+        if (p instanceof Videojuego && !p.getCodigo().matches("VJ-\\d{4}")) {
+            throw new IllegalArgumentException("El código del videojuego debe ser VJ- y 4 dígitos (ej: VJ-0101).");
+        }
+        if (p instanceof Consola && !p.getCodigo().matches("CS-\\d{3}[A-Z]")) {
+            throw new IllegalArgumentException("El código de la consola debe ser CS-, 3 dígitos y una letra mayúscula (ej: CS-102A).");
+        }
+        if (p instanceof Accesorio && !p.getCodigo().matches("AC-[A-Z]{2}\\d{3}")) {
+            throw new IllegalArgumentException("El código del accesorio debe ser AC-, 2 letras mayúsculas y 3 dígitos (ej: AC-MK201).");
+        }
+        if (buscar(p.getCodigo()) != null) {
+            throw new IllegalArgumentException("Ya existe un producto con ese código.");
+        }
         dao.agregar(p);
+
     }
     public List<Producto> listar() throws PersistenciaException {
         return dao.listar();
