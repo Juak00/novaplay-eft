@@ -74,8 +74,20 @@ public class ProductoDAOImpl implements ProductoDAO{
 
     @Override
     public Producto buscarPorCodigo(String codigo) throws PersistenciaException {
-        return null;
-    }
+            String sql = "SELECT codigo, tipo, nombre, marca, precio_base, estado, plataforma, edicion, almacenamiento_gb, conexion, meses_garantia, rut_cliente FROM producto WHERE codigo = ?";
+            try (Connection con = ConexionBD.getConexion();
+                 PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, codigo);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return crearProducto(rs);
+                    }
+                }
+            } catch (SQLException e) {
+                throw new PersistenciaException("No fue posible buscar el producto: " + codigo, e);
+            }
+            return null;
+        }
 
     @Override
     public void actualizarEstado(String codigo, String estado) throws PersistenciaException {
