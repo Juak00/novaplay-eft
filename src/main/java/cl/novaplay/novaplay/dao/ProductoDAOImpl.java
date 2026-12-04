@@ -3,10 +3,8 @@ package cl.novaplay.novaplay.dao;
 import cl.novaplay.novaplay.model.*;
 import cl.novaplay.novaplay.util.ConexionBD;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Types;
+import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ProductoDAOImpl implements ProductoDAO{
@@ -25,8 +23,54 @@ public class ProductoDAOImpl implements ProductoDAO{
 
     @Override
     public List<Producto> listar() throws PersistenciaException {
-        return List.of();
+        List<Producto> productos = new ArrayList<>();
+        String sql = "SELECT codigo, tipo, nombre, marca, precio_base, estado, plataforma, edicion, almacenamiento_gb, conexion, meses_garantia, rut_cliente FROM producto ";
+        try(Connection con = ConexionBD.getConexion();
+        PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs  = ps.executeQuery()) {
+
+            while (rs.next()) {
+                productos.add(crearProducto(rs));
+            }
+        }catch (SQLException e){
+            throw new PersistenciaException("No fue posible leer los productos.",e);
+        }
+        return productos;
     }
+
+    private Producto crearProducto(ResultSet rs) throws SQLException {
+        Producto producto;
+        String tipo = rs.getString("tipo");
+        if("Videojuego".equals(tipo)) {
+            producto = new Videojuego(
+                    rs.getString("codigo"),
+                    rs.getString("nombre"),
+                    rs.getString("marca"),
+                    rs.getInt("precio_base"),
+                    rs.getString("plataforma"),
+                    rs.getString("edicion"));
+        } else if ("Consola".equals(tipo)) {
+            producto = new Consola(
+                    rs.getString("codigo"),
+                    rs.getString("nombre"),
+                    rs.getString("marca"),
+                    rs.getInt("precio_base"),
+                    rs.getInt("almacenamiento_gb"),
+                    rs.getInt("meses_garantia"));
+        } else {
+            producto = new Accesorio(
+                    rs.getString("codigo"),
+                    rs.getString("nombre"),
+                    rs.getString("marca"),
+                    rs.getInt("precio_base"),
+                    rs.getString("conexion"),
+                    rs.getInt("meses_garantia"));
+        }
+        producto.setEstado(rs.getString("estado"));
+        producto.setRutCliente(rs.getString("rut_cliente"));
+        return producto;
+    }
+
 
     @Override
     public Producto buscarPorCodigo(String codigo) throws PersistenciaException {
