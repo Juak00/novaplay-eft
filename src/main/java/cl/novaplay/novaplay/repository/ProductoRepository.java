@@ -35,6 +35,24 @@ public class ProductoRepository {
         if (p instanceof Accesorio && !p.getCodigo().matches("AC-[A-Z]{2}\\d{3}")) {
             throw new IllegalArgumentException("El código del accesorio debe ser AC-, 2 letras mayúsculas y 3 dígitos (ej: AC-MK201).");
         }
+        if (p instanceof Consola c && (c.getAlmacenamientoGB() < 128 || c.getAlmacenamientoGB() > 2000)) {
+            throw new IllegalArgumentException("El almacenamiento debe estar entre 128 y 2000 GB.");
+        }
+        if (p instanceof Consola c && (c.getMesesGarantia() < 6 || c.getMesesGarantia() > 36)) {
+            throw new IllegalArgumentException("La garantía de la consola debe estar entre 6 y 36 meses.");
+        }
+        if (p instanceof Accesorio a && (a.getMesesGarantia() < 3 || a.getMesesGarantia() > 24)) {
+            throw new IllegalArgumentException("La garantía del accesorio debe estar entre 3 y 24 meses.");
+        }
+        if (p instanceof Accesorio a && !"Inalámbrico".equals(a.getConexion()) && !"Con cable".equals(a.getConexion())) {
+            throw new IllegalArgumentException("La conexión debe ser Inalámbrico o Con cable.");
+        }
+        if (p instanceof Videojuego v && !"PlayStation".equals(v.getPlataforma()) && !"PC".equals(v.getPlataforma()) && !"Xbox".equals(v.getPlataforma()) &&  !"Switch".equals(v.getPlataforma())) {
+            throw new IllegalArgumentException("La plataforma debe ser PC, PlayStation, Xbox o Switch.");
+        }
+        if (p instanceof Videojuego v && !"Estándar".equals(v.getEdicion()) && !"Deluxe".equals(v.getEdicion()) && !"Coleccionista".equals(v.getEdicion())) {
+            throw new IllegalArgumentException("La edición debe ser Estándar, Deluxe o Coleccionista.");
+        }
         if (buscar(p.getCodigo()) != null) {
             throw new IllegalArgumentException("Ya existe un producto con ese código.");
         }
