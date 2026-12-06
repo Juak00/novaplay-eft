@@ -136,10 +136,42 @@ public class MainController {
 
     @FXML
     private void onCambiarEstado() {
+        Producto sel = tabla.getSelectionModel().getSelectedItem();
+        if(sel == null){
+            lblMensaje.setText("Seleccione un producto de la tabla");
+            return;
+        } try {
+            String siguiente;
+            if (sel.getEstado().equals("Reservado")) {
+                siguiente = "Pagado";
+            } else if
+            (sel.getEstado().equals("Pagado")) {
+                siguiente = "Retirado";
+            } else {
+                lblMensaje.setText("El producto ya fue retirado");
+                return;
+            }
+            productoRepository.cambiarEstado(sel.getCodigo(), siguiente);
+            cargarTabla();
+            lblMensaje.setText("Estado actualizado a " + siguiente);
+        } catch (PersistenciaException e){
+            lblMensaje.setText(e.getMessage());
+        }
     }
 
     @FXML
     private void onEliminar() {
+        Producto sel = tabla.getSelectionModel().getSelectedItem();
+        if(sel == null){
+            lblMensaje.setText("Seleccione un producto de la tabla");
+            return;
+        } try {
+            productoRepository.eliminar(sel.getCodigo());
+            cargarTabla();
+            lblMensaje.setText("Producto eliminado");
+        }catch (PersistenciaException e){
+            lblMensaje.setText(e.getMessage());
+        }
     }
 
 
