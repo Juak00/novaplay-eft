@@ -114,6 +114,13 @@
             </HBox>
         </VBox>
     </HBox>
+    <Label text="Registrar cliente" style="-fx-font-weight: bold;"/>
+    <HBox spacing="8">
+    <TextField fx:id="txtRutNuevo" promptText="RUT"/>
+    <TextField fx:id="txtNombreCliente" promptText="Nombre completo"/>
+    <TextField fx:id="txtTelefonoCliente" promptText="Teléfono"/>
+    <Button text="Registrar cliente" onAction="#onRegistrarCliente"/>
+    </HBox>
 
     <!-- Área de mensajes -->
     <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>

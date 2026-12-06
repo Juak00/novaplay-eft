@@ -1,10 +1,8 @@
 package cl.novaplay.novaplay.controller;
 
 import cl.novaplay.novaplay.dao.PersistenciaException;
-import cl.novaplay.novaplay.model.Accesorio;
-import cl.novaplay.novaplay.model.Consola;
-import cl.novaplay.novaplay.model.Producto;
-import cl.novaplay.novaplay.model.Videojuego;
+import cl.novaplay.novaplay.model.*;
+import cl.novaplay.novaplay.repository.ClienteRepository;
 import cl.novaplay.novaplay.repository.ProductoRepository;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -60,6 +58,14 @@ public class MainController {
     private TableColumn<Producto, Integer> colPrecio;
     @FXML
     private Label lblMensaje;
+    @FXML
+    private TextField txtRutNuevo;
+    @FXML
+    private TextField txtNombreCliente;
+    @FXML
+    private TextField txtTelefonoCliente;
+
+    private final ClienteRepository clienteRepository = new ClienteRepository();
 
     private final ProductoRepository productoRepository = new ProductoRepository();
 
@@ -110,6 +116,22 @@ public class MainController {
 
         }catch (NumberFormatException e){
             lblMensaje.setText("Precio, almacenamiento y garantía deben ser números");
+        }catch (IllegalArgumentException e){
+            lblMensaje.setText(e.getMessage());
+        } catch (PersistenciaException e){
+            lblMensaje.setText(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onRegistrarCliente(){
+        try {
+            Cliente c = new Cliente(txtRutNuevo.getText().trim(), txtNombreCliente.getText().trim(), txtTelefonoCliente.getText().trim());
+            clienteRepository.registrar(c);
+            txtRutNuevo.setText("");
+            txtNombreCliente.setText("");
+            txtTelefonoCliente.setText("");
+            lblMensaje.setText("Cliente registrado con éxito");
         }catch (IllegalArgumentException e){
             lblMensaje.setText(e.getMessage());
         } catch (PersistenciaException e){
