@@ -1,8 +1,6 @@
 package cl.novaplay.novaplay.repository;
 
-import cl.novaplay.novaplay.dao.PersistenciaException;
-import cl.novaplay.novaplay.dao.ProductoDAO;
-import cl.novaplay.novaplay.dao.ProductoDAOImpl;
+import cl.novaplay.novaplay.dao.*;
 import cl.novaplay.novaplay.model.Accesorio;
 import cl.novaplay.novaplay.model.Consola;
 import cl.novaplay.novaplay.model.Producto;
@@ -12,6 +10,8 @@ import java.util.List;
 
 public class ProductoRepository {
     private ProductoDAO dao = new ProductoDAOImpl();
+
+    private ClienteDAO clienteDAO = new ClienteDAOImpl();
 
     public void registrar(Producto p) throws PersistenciaException {
        if (p.getNombre() == null || p.getNombre().length() < 3 || p.getNombre().length() > 60){
@@ -55,6 +55,13 @@ public class ProductoRepository {
         }
         if (buscar(p.getCodigo()) != null) {
             throw new IllegalArgumentException("Ya existe un producto con ese código.");
+        }
+        if (p.getRutCliente() == null || p.getRutCliente().isBlank()){
+             throw new IllegalArgumentException("Ingrese el RUT del cliente");
+        } else {
+            if (clienteDAO.buscarPorRut(p.getRutCliente()) == null){
+                throw new IllegalArgumentException("El cliente no existe");
+            }
         }
         dao.agregar(p);
 
