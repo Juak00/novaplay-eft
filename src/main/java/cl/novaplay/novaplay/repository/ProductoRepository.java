@@ -63,6 +63,29 @@ public class ProductoRepository {
                 throw new IllegalArgumentException("El cliente no existe");
             }
         }
+        List<Producto> todos = dao.listar();
+        int contador = 0;
+        for (Producto x: todos) {
+            if(p.getRutCliente().equals(x.getRutCliente()) && !"Retirado".equals(x.getEstado())){
+            contador = contador + 1;}
+        }
+        if(contador >= 4){
+            throw new IllegalArgumentException("El cliente ya tiene 4 productos reservados");
+        }
+        int mismoTipo = 0;
+        for (Producto x: todos) {
+            if(x.getClass() == p.getClass() && !"Retirado".equals(x.getEstado())) {
+                mismoTipo = mismoTipo + 1; }
+            }
+            if(p instanceof Consola && mismoTipo >= 3){
+                throw new IllegalArgumentException("No se pueden reservar más de 3 consolas");
+            }
+            if (p instanceof Accesorio && mismoTipo >= 8){
+                throw new IllegalArgumentException("No se pueden reservar más de 8 accesorios");
+            }
+            if (p instanceof Videojuego && mismoTipo >= 12){
+                throw new IllegalArgumentException("No se pueden reservar más de 12 videojuegos");
+        }
         dao.agregar(p);
 
     }
