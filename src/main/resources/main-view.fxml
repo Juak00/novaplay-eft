@@ -16,7 +16,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="cl.novaplay.novaplay.controller.MainController"
-      spacing="12" prefWidth="1110" prefHeight="540" style="-fx-font-size: 13px;">
+      spacing="12" prefWidth="1110" prefHeight="720" style="-fx-font-size: 13px;">
     <padding>
         <Insets top="16" right="16" bottom="16" left="16"/>
     </padding>
@@ -45,6 +45,8 @@
                 <TextField fx:id="txtMarca" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                 <Label text="Precio base" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
                 <TextField fx:id="txtPrecio" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="RUT cliente" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRutCliente" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
             </GridPane>
 
             <Separator/>

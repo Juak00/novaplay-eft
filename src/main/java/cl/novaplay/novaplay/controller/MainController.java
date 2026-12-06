@@ -1,7 +1,10 @@
 package cl.novaplay.novaplay.controller;
 
 import cl.novaplay.novaplay.dao.PersistenciaException;
+import cl.novaplay.novaplay.model.Accesorio;
+import cl.novaplay.novaplay.model.Consola;
 import cl.novaplay.novaplay.model.Producto;
+import cl.novaplay.novaplay.model.Videojuego;
 import cl.novaplay.novaplay.repository.ProductoRepository;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -17,6 +20,8 @@ public class MainController {
     private ComboBox<String> cbTipo;
     @FXML
     private ComboBox<String> cbPlataforma;
+    @FXML
+    private TextField txtRutCliente;
     @FXML
     private ComboBox<String> cbEdicion;
     @FXML
@@ -80,10 +85,53 @@ public class MainController {
 
     @FXML
     private void onRegistrar() {
+        try {
+            String tipo = cbTipo.getValue();
+            if (tipo == null) {
+                throw new IllegalArgumentException("Seleccione un tipo de producto");
+            }
+            String codigo = txtCodigo.getText().trim();
+            String nombre = txtNombre.getText().trim();
+            String marca = txtMarca.getText().trim();
+            int precio = Integer.parseInt(txtPrecio.getText().trim());
+            Producto p;
+            if (tipo.equals("Videojuego")){
+                p = new Videojuego(codigo, nombre, marca, precio, cbPlataforma.getValue(), cbEdicion.getValue());
+            } else if (tipo.equals("Consola")){
+                p = new Consola(codigo, nombre, marca, precio, Integer.parseInt(txtAlmacenamiento.getText().trim()), Integer.parseInt(txtGarantiaConsola.getText().trim()));
+            } else {
+                p = new Accesorio(codigo, nombre, marca, precio, cbConexion.getValue(), Integer.parseInt(txtGarantiaAccesorio.getText().trim()));
+            }
+            p.setRutCliente(txtRutCliente.getText().trim());
+            productoRepository.registrar(p);
+            cargarTabla();
+            onLimpiar();
+            lblMensaje.setText("Producto registrado con éxito");
+
+        }catch (NumberFormatException e){
+            lblMensaje.setText("Precio, almacenamiento y garantía deben ser números");
+        }catch (IllegalArgumentException e){
+            lblMensaje.setText(e.getMessage());
+        } catch (PersistenciaException e){
+            lblMensaje.setText(e.getMessage());
+        }
     }
 
     @FXML
     private void onLimpiar() {
+        txtCodigo.setText("");
+        txtNombre.setText("");
+        txtMarca.setText("");
+        txtPrecio.setText("");
+        txtRutCliente.setText("");
+        txtAlmacenamiento.setText("");
+        txtGarantiaConsola.setText("");
+        txtGarantiaAccesorio.setText("");
+        cbTipo.setValue(null);
+        cbPlataforma.setValue(null);
+        cbEdicion.setValue(null);
+        cbConexion.setValue(null);
+        lblMensaje.setText("");
     }
 
     @FXML
