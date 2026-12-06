@@ -6,5 +6,7 @@ module cl.novaplay.novaplay {
 
 
     opens cl.novaplay.novaplay to javafx.fxml;
+    opens cl.novaplay.novaplay.controller to javafx.fxml;
+    opens cl.novaplay.novaplay.model to javafx.base;
     exports cl.novaplay.novaplay;
 }
